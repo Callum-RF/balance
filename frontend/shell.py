@@ -75,8 +75,8 @@ def inject_theme():
     ui.colors(primary="#6366F1" if _theme.THEME_DARK else THEMES["light"]["INDIGO"])
     ui.add_head_html(f"""
     <!-- Versioned, because browsers cache a tab icon hard: bump ?v= when the art changes. -->
-    <link rel="icon" type="image/png" href="{PREFIX}/icon-assets/icon-192.png?v=2">
-    <link rel="apple-touch-icon" href="{PREFIX}/icon-assets/icon-192.png?v=2">
+    <link rel="icon" type="image/png" href="{PREFIX}/icon-assets/icon-192.png?v=3">
+    <link rel="apple-touch-icon" href="{PREFIX}/icon-assets/icon-192.png?v=3">
     {_INSTALL_LINK}
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -235,7 +235,7 @@ def _app_tile(key: str):
     from Ensemble's icon generator (launcher\\scripts\\make_app_icons.py). The
     hairline keeps the dark tile's edge visible on the dark menu."""
     return ui.element("img").props(
-        f'src="{PREFIX}/icon-assets/apps/{key}.png?v=1" alt=""'
+        f'src="{PREFIX}/icon-assets/apps/{key}.png?v=2" alt=""'
     ).style("width:24px;height:24px;border-radius:7px;display:block;flex:none;"
             "box-shadow:0 0 0 1px rgba(255,255,255,.09)")
 

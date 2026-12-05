@@ -189,6 +189,7 @@ APPS = [
     ("medley", "Medley"),
     ("cadence", "Cadence"),
     ("crescendo", "Crescendo"),
+    ("tempo", "Tempo"),
 ]
 
 # The apps share a hostname but sit on different ports, and those ports differ
@@ -217,7 +218,7 @@ window.__appUrl = function (app) {
   // Every app is a path on the one Ensemble address, which is what keeps them
   // all inside the installed app with no address bar. In local development
   // each still runs on its own port, under the same path.
-  var local = {balance: 8000, medley: 8100, cadence: 8200, crescendo: 8300};
+  var local = {balance: 8000, medley: 8100, cadence: 8200, crescendo: 8300, tempo: 8400};
   return isLocal ? 'http://' + h + ':' + local[app] + '/' + app + '/'
                  : 'https://' + h + '/' + app + '/';
 };
@@ -235,7 +236,7 @@ def _app_tile(key: str):
     from Ensemble's icon generator (launcher\\scripts\\make_app_icons.py). The
     hairline keeps the dark tile's edge visible on the dark menu."""
     return ui.element("img").props(
-        f'src="{PREFIX}/icon-assets/apps/{key}.png?v=2" alt=""'
+        f'src="{PREFIX}/icon-assets/apps/{key}.png?v=3" alt=""'
     ).style("width:24px;height:24px;border-radius:7px;display:block;flex:none;"
             "box-shadow:0 0 0 1px rgba(255,255,255,.09)")
 
